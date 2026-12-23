@@ -9,6 +9,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] GameObject summaryPanel;
     [SerializeField] TMP_Text summaryText;
 
+    [SerializeField] NightShop nightShop;
+    [SerializeField] GameObject nightShopButton;
+
     [SerializeField] GameObject nextDayButton;
     [SerializeField] int daysPerWeek = 7;
 
@@ -28,6 +31,7 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        ShopStats.Reset();
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
@@ -48,7 +52,7 @@ public class GameManager : MonoBehaviour
         summaryPanel.SetActive(false);
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-        daySystem.StartDay(CustomerSpawner.GetCustomerCount(weekNumber));
+        daySystem.StartDay(spawner.GetCustomerCount(weekNumber));
     }
 
     public void EndDay()
@@ -74,6 +78,7 @@ public class GameManager : MonoBehaviour
 
         summaryText.text = text;
         nextDayButton.SetActive(true);
+        nightShopButton.SetActive(true);
         ShowSummary();
     }
 
@@ -82,7 +87,7 @@ public class GameManager : MonoBehaviour
     public void StartNight()
     {
         phase = GamePhase.Night;
-        // open night shop
+        nightShop.Open();
     }
 
     public void EndWeek()
@@ -95,6 +100,7 @@ public class GameManager : MonoBehaviour
     {
         phase = GamePhase.GameOver;
         summaryText.text = $"GAME OVER\n{reason}\nDays survived: {currentDay}";
+        nextDayButton.SetActive(false);
         nextDayButton.SetActive(false);
         ShowSummary();
     }

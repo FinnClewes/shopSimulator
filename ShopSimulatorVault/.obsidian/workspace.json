@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Sprint Logs/Sprint 5.md",
+                "file": "Sprint Logs/Sprint 9.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Sprint 5"
+              "title": "Sprint 9"
             }
           },
           {
@@ -219,9 +219,11 @@
   },
   "active": "8eb5ae2a73ba1e0c",
   "lastOpenFiles": [
-    "Game Design Document.md",
-    "AI Notice.md",
     "Sprint Logs/Sprint 5.md",
+    "Game Design Document.md",
+    "Sprint Logs/Sprint 9.md",
+    "Sprint Logs/Sprint 6.md",
+    "AI Notice.md",
     "Sprint Logs/Sprint 4.md",
     "Sprint Logs/Sprint 3.md",
     "Sprint Logs/Sprint 2.md",

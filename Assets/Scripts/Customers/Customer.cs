@@ -28,6 +28,7 @@ public class Customer : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         rend = GetComponentInChildren<Renderer>();
         Patience.DecayRate = patienceDecayRate;
+        Patience.LowerBound = 0.5f + ShopStats.PatienceFloorBonus;
         ChooseShelf();
     }
 
