@@ -1,7 +1,6 @@
 using UnityEngine;
-using static UnityEngine.Rendering.DebugUI.Table;
 
-public class PatienceSystem : MonoBehaviour
+public class PatienceSystem
 {
     public const float Max = 1.5f;
     public const float LeaveThreshold = 0.5f;

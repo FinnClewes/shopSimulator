@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-public enum CustomerState { WalkToShelf, Browsing, WalkToQueue, Waiting, BeingServed, Leaving }
+public enum CustomerState { WalkToBin, WalkToShelf, Browsing, WalkToQueue, Waiting, BeingServed, Leaving }
 
 public class Customer : MonoBehaviour
 {
@@ -14,6 +14,7 @@ public class Customer : MonoBehaviour
 
     [SerializeField] float patienceDecayRate = 0.025f;
     [SerializeField] float browseTime = 1.5f;
+    [SerializeField] float donateChance = 0.3f;
 
     public PatienceSystem Patience {  get; private set; } = new PatienceSystem();
 
@@ -29,7 +30,15 @@ public class Customer : MonoBehaviour
         rend = GetComponentInChildren<Renderer>();
         Patience.DecayRate = patienceDecayRate;
         Patience.LowerBound = 0.5f + ShopStats.PatienceFloorBonus;
-        ChooseShelf();
+        if (DonationBin.Instance != null && Random.value < donateChance)
+        {
+            State = CustomerState.WalkToBin;
+            WalkTo(DonationBin.Instance.DropPoint.position);
+        }
+        else
+        {
+            ChooseShelf();
+        }
     }
 
     void WalkTo(Vector3 target)
@@ -80,6 +89,7 @@ public class Customer : MonoBehaviour
 
     void LeaveEmptyHanded()
     {
+        spawner.RegisterLost();
         State = CustomerState.Leaving;
         WalkTo(spawner.exitPoint.position);
     }
@@ -116,6 +126,10 @@ public class Customer : MonoBehaviour
 
         switch (State)
         {
+            case CustomerState.WalkToBin:
+                DonationBin.Instance.AddDonation();
+                ChooseShelf();               // they still go shopping afterwards
+                break;
             case CustomerState.WalkToShelf:
                 State = CustomerState.Browsing;
                 browseTimer = browseTime;
@@ -164,6 +178,9 @@ public class Customer : MonoBehaviour
 
     public void Dismiss()
     {
+        if (State != CustomerState.Leaving)
+            spawner.RegisterLost();
+
         queue.Remove(this);
         if (targetSlot != null) targetSlot.CancelReservation();   // slot isn't locked
 

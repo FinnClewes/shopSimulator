@@ -12,7 +12,9 @@ public class ShelfSlot : MonoBehaviour, IInteractable
 
     public string Prompt =>
         reserved ? "a customer is looking at this"
-        : stored == null ? "place item" : "take item";
+        : stored == null
+            ? (Carrier.Instance.HasItem && Carrier.Instance.Held.isRubbish ? "can't sell rubbish" : "place item")
+            : "take item";
 
     void OnEnable() => All.Add(this);
     void OnDisable() => All.Remove(this);
@@ -37,7 +39,7 @@ public class ShelfSlot : MonoBehaviour, IInteractable
     {
         var carrier = Carrier.Instance;
 
-        if (stored == null && carrier.HasItem)
+        if (stored == null && carrier.HasItem && !carrier.Held.isRubbish)
         {
             stored = carrier.TakeHeld();
             stored.transform.SetPositionAndRotation(transform.position, transform.rotation);
