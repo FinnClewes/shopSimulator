@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Game Design Document.md",
+                "file": "Sprint Logs/Sprint 10.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,24 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Game Design Document"
-            }
-          },
-          {
-            "id": "8eb5ae2a73ba1e0c",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Sprint Logs/Sprint 9.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "Sprint 9"
+              "title": "Sprint 10"
             }
           },
           {
@@ -242,6 +225,7 @@
   "active": "66d6866597695856",
   "lastOpenFiles": [
     "Sprint Logs/Sprint 9.md",
+    "Sprint Logs/Sprint 10.md",
     "Game Design Document.md",
     "Sprint Logs/Sprint 5.md",
     "Sprint Logs/Sprint 6.md",
