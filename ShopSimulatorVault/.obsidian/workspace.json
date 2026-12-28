@@ -15,7 +15,10 @@
               "state": {
                 "file": "Game Design Document.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
               "title": "Game Design Document"
@@ -29,7 +32,27 @@
               "state": {
                 "file": "Sprint Logs/Sprint 9.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Sprint 9"
+            }
+          },
+          {
+            "id": "61dc9797fa2fc08c",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Sprint Logs/Sprint 9.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
               "title": "Sprint 9"
@@ -49,8 +72,7 @@
               "title": "Sprint 5"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -217,11 +239,11 @@
       "bases:Create new base": false
     }
   },
-  "active": "8eb5ae2a73ba1e0c",
+  "active": "66d6866597695856",
   "lastOpenFiles": [
-    "Sprint Logs/Sprint 5.md",
-    "Game Design Document.md",
     "Sprint Logs/Sprint 9.md",
+    "Game Design Document.md",
+    "Sprint Logs/Sprint 5.md",
     "Sprint Logs/Sprint 6.md",
     "AI Notice.md",
     "Sprint Logs/Sprint 4.md",

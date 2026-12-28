@@ -640,8 +640,9 @@ Buffer: Fri 26 Mar to Wed 31 Mar, 0 to 6 hours, for anything that slipped. Good 
 | 4      | 18/11/26 | 1     | fix haggling, customers left ui, day end panel, next day button, fix canvas scaling                        |
 | 4      | 19/11/26 | 2     | patience system, organise scripts and hierarchy, rent system                                               |
 | 5      | 26/11/26 | 3     | character controller is standard rather than using dots, day timer, cleaning minigame                      |
-| 9      | 22/11/26 | 1.5   | Night shop implementation                                                                                  |
-| 9      | 23/11/26 | 0.5   | Night shop implementation                                                                                  |
+| 9      | 22/12/26 | 1.5   | Night shop implementation                                                                                  |
+| 9      | 23/12/26 | 0.5   | Night shop implementation                                                                                  |
+| 9      | 27/12/26 | 2     | Donations and bug fixes                                                                                    |
 
 ## 11.3 Schedule management
 
