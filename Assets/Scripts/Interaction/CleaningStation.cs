@@ -40,8 +40,7 @@ public class CleaningStation : MonoBehaviour, IInteractable
 
         minigame.Begin(score =>
         {
-            item.cleaningScore = score;
-            item.isClean = true;
+            item.MarkClean(score);
             UsesRemaining--;
             OnUsesChanged?.Invoke();
         });

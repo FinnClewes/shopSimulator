@@ -8,6 +8,7 @@ public class CustomerSpawner : MonoBehaviour
     public Transform exitPoint;
 
     [SerializeField] float spawnWindow = 0.8f;   // spawn within first 80% of the day
+    [SerializeField] int tierBase = 5;
 
     [SerializeField] TillQueue tillQueue;
 
@@ -26,7 +27,7 @@ public class CustomerSpawner : MonoBehaviour
     bool running;
 
     // Tier 1: base 5, +1 per week, cap 14
-    public static int GetCustomerCount(int week, int tierBase = 5)
+    public int GetCustomerCount(int week)
         => Mathf.Min(tierBase + (week - 1), 14);
 
     public void StartDay(int count, float dayLength)
