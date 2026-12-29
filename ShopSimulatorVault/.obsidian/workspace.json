@@ -54,8 +54,26 @@
               "icon": "lucide-file",
               "title": "Sprint 5"
             }
+          },
+          {
+            "id": "bf880858a1421dc1",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Game Design Document.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Game Design Document"
+            }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -222,11 +240,12 @@
       "bases:Create new base": false
     }
   },
-  "active": "66d6866597695856",
+  "active": "bf880858a1421dc1",
   "lastOpenFiles": [
     "Sprint Logs/Sprint 9.md",
     "Sprint Logs/Sprint 10.md",
     "Game Design Document.md",
+    "Game Design Document Template.md",
     "Sprint Logs/Sprint 5.md",
     "Sprint Logs/Sprint 6.md",
     "AI Notice.md",
@@ -234,7 +253,6 @@
     "Sprint Logs/Sprint 3.md",
     "Sprint Logs/Sprint 2.md",
     "Sprint Logs/Sprint 1.md",
-    "Game Design Document Template.md",
     "Sprint Logs/Untitled.md",
     "GDD Unorganised notes.md",
     "Sprint Logs",

@@ -8,12 +8,11 @@
 ## Carry to next sprint
 
 ## Issues
-- Customers leg turns green when picking up item
-- no longer a way to tell a customer's patience (probably related to the green leg)
-- customer holds item inside chest
+- need to remove all unnecessary assets from kenny packs
+- game timer is redundant
 - 
 ## Notes
--  hours spent this sprint
+-  3 hours spent this sprint
 ### References
 https://kenney.nl/assets/blocky-characters
 https://kenney.nl/assets/furniture-kit

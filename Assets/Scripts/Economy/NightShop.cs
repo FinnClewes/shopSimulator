@@ -45,6 +45,7 @@ public class NightShop : MonoBehaviour
     {
         if (ShopStats.Plants < maxPlants && economy.Spend(plantPrice))
             ShopStats.Plants++;
+        layout.UnlockNextPlant();
         Refresh();
     }
 
