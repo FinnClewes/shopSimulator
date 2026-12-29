@@ -644,7 +644,7 @@ Buffer: Fri 26 Mar to Wed 31 Mar, 0 to 6 hours, for anything that slipped. Good 
 | 9      | 23/12/26 | 0.5   | Night shop implementation                                                                                  |
 | 9      | 27/12/26 | 2     | Donations and bug fixes                                                                                    |
 | 10     | 28/12/26 | 2     | Added assets                                                                                               |
-| 10     | 29/12/26 | 1     | plants appear when bought, fixed issues with new customer asset                                            |
+| 10     | 29/12/26 | 2     | plants appear when bought, fixed issues with new customer asset, added option to buy stock in night shop   |
 
 ## 11.3 Schedule management
 
