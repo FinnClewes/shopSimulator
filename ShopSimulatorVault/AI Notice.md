@@ -7,6 +7,6 @@ This project used Claude as a support tool during development. All design decisi
 - **Code:** to explain Unity features (such as the interaction system) and to help diagnose errors. I typed, integrated, tested and debugged this code in my own project.
 - **Not used for:** writing code into the project, sprint logs.
 
-I take responsibility for the submitted work. AI output was checked by proofreading all generated output and all suggestions were ran and tested in game. Where it was wrong (for example non-sensical parts of the UML or GDD) it was corrected.
+I take responsibility for the submitted work. AI output was checked by proofreading all generated output and all suggestions were ran and tested in game. Where it was wrong (for example nonsensical parts of the UML or GDD) it was corrected.
 
 Tool: Claude, by Anthropic. Dates: October 2026 to present.

@@ -110,7 +110,7 @@ public class Customer : MonoBehaviour
         {
             Patience.Tick(Time.deltaTime);
 
-            float t = Mathf.InverseLerp(PatienceSystem.LeaveThreshold, PatienceSystem.Max, Patience.GetMultiplier());
+            float t = Mathf.InverseLerp(PatienceSystem.LeaveThreshold, PatienceSystem.Max, Patience.Value);
             patienceFill.fillAmount = t;
             patienceFill.color = Color.Lerp(Color.red, Color.green, t);
 

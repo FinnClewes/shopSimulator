@@ -18,6 +18,8 @@ public class ShopLayout : MonoBehaviour
 
     void Awake()
     {
+        ShopStats.Plants = PlantsOwned;   // keeps the patience bonus in step with the visible plants
+
         ShelvesOwned = Mathf.Min(startingShelves, shelfUnits.Length);
         for (int i = 0; i < shelfUnits.Length; i++)
             shelfUnits[i].SetActive(i < ShelvesOwned);     // locked shelves start hidden

@@ -8,6 +8,7 @@ public class PatienceSystem
     public float LowerBound { get; set; } = 0.5f;   // raised by plants
     public float HoldTime { get; set; } = 0f;       // statue holds 1.5x for 4 s later
     public float DecayRate { get; set; } = 0.025f;  // multiplier lost per second       // gone in 40 secs
+    public float Value => value;   // the real patience, ignoring the plant floor
 
     float value = Max;
     float heldfor;

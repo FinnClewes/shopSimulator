@@ -14,7 +14,7 @@
 - game timer is redundant
 - customers get stuck in doorway sometimes
 ## Notes
--  4 hours spent this sprint
+-  6 hours spent this sprint
 ### References
 https://kenney.nl/assets/blocky-characters
 https://kenney.nl/assets/furniture-kit

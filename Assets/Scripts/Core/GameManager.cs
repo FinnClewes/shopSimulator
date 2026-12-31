@@ -31,7 +31,6 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        ShopStats.Reset();
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
