@@ -1450,7 +1450,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fea4dbea320b47b48a3ddb082f4d0982, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  type: 0
+  type: 1
   baselinePrice: 5
   isClean: 0
   isRubbish: 0
@@ -7411,7 +7411,7 @@ MonoBehaviour:
   - {fileID: 132014472}
   - {fileID: 1691560121}
   - {fileID: 410120489}
-  startingShelves: 1
+  startingShelves: 2
   plantUnits:
   - {fileID: 1491352854}
   - {fileID: 536368451}
@@ -7423,7 +7423,7 @@ MonoBehaviour:
   - {fileID: 357544582}
   - {fileID: 1964602099}
   - {fileID: 773190230}
-  startingPlants: 0
+  startingPlants: 5
 --- !u!1001 &1547597835
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8917,7 +8917,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fea4dbea320b47b48a3ddb082f4d0982, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  type: 0
+  type: 3
   baselinePrice: 5
   isClean: 0
   isRubbish: 0
@@ -9233,7 +9233,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fea4dbea320b47b48a3ddb082f4d0982, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  type: 0
+  type: 2
   baselinePrice: 5
   isClean: 0
   isRubbish: 0
@@ -9423,7 +9423,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fea4dbea320b47b48a3ddb082f4d0982, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  type: 0
+  type: 1
   baselinePrice: 5
   isClean: 0
   isRubbish: 0

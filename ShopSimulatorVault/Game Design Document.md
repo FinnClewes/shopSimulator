@@ -634,6 +634,8 @@ Buffer: Fri 26 Mar to Wed 31 Mar, 0 to 6 hours, for anything that slipped. Good 
 | 10     | 28/12/26 | 2     | Added assets                                                                                               |
 | 10     | 29/12/26 | 2     | plants appear when bought, fixed issues with new customer asset, added option to buy stock in night shop   |
 | 10     | 30/12/26 | 2     | edit GDD to fit current plan and implementation                                                            |
+| 10     | 31/12/26 | 3     | edit GDD, fix problem with patience bar                                                                    |
+| 10     | 01/01/27 | 4     | write semester 1 report                                                                                    |
 
 ## 11.3 Schedule management
 

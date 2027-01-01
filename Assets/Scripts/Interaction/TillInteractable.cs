@@ -27,7 +27,7 @@ public class TillInteractable : MonoBehaviour, IInteractable
             int baseline = item != null ? item.baselinePrice : 5;
             float cleaning = item != null ? item.cleaningScore : 1f;
 
-            int price = Mathf.RoundToInt(baseline * multiplier * patience);
+            int price = Mathf.RoundToInt(baseline * cleaning * multiplier * patience);
             economy.Earn(price);
             Debug.Log($"Sale: {baseline} x clean {cleaning:0.0} x haggle {multiplier:0.00} x patience {patience:0.00} = €{price}");
             customer.FinishServed();

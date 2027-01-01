@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class RentSystem : MonoBehaviour
+public class RentSystem
 {
     public int BaseRent { get; set; } = 130;
     public int WeeklyIncrease { get; set; } = 30;
