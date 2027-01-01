@@ -152,4 +152,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Customer
   patienceDecayRate: 0.025
   browseTime: 1.5
-  donateChance: 0.3
+  donateChance: 1

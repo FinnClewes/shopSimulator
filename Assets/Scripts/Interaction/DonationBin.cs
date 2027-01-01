@@ -111,4 +111,24 @@ public class DonationBin : MonoBehaviour, IInteractable
         donations.Dequeue();
         OnCountChanged?.Invoke();
     }
+
+    // Items bought from the night shop: never rubbish, always dirty so you still use the cleaning station
+    public void SpawnPurchasedStock(int count)
+    {
+        for (int i = 0; i < count; i++)
+        {
+            var type = (DonationType)Random.Range(0, 4);
+            var d = new Donation
+            {
+                type = type,
+                baselinePrice = BaselineFor(type),
+                isClean = false,
+                isRubbish = false
+            };
+
+            Vector3 offset = new Vector3(Random.Range(-0.4f, 0.4f), 0.2f * i, Random.Range(-0.4f, 0.4f));   // stops them stacking on one spot
+            var item = Instantiate(itemPrefab, outputPoint.position + offset, Quaternion.identity);
+            item.Setup(d);
+        }
+    }
 }

@@ -15,6 +15,10 @@ _Survive as many days as you can running a brand-new charity shop._
 [[#4. Gameplay and Mechanics]] 
 	[[#4.1 Gameplay]] 
 		[[#4.1.1 Game Progression]] 
+		[[#4.1.2 Mission/Challenge Structure]]
+		[[#4.1.3 Puzzle Structure]]
+		[[#4.1.4 Objectives]]
+		[[#4.1.5 Play Flow]]
 	[[#4.2 Mechanics]] 
 		[[#4.2.1 Physics]] 
 		[[#4.2.2 Movement]] 
@@ -43,19 +47,19 @@ _Survive as many days as you can running a brand-new charity shop._
 [[#6. Levels]] 
 	[[#6.1 Day 1]] 
 	[[#6.2 Later Days]] 
+	[[#6.3 Training Level]]
 [[#7. Interface]] 
 	[[#7.1 Visual System]] 
 	[[#7.2 Control System]] 
 	[[#7.3 Audio]] 
 	[[#7.4 Music]] 
+	[[#7.5 Sound Effects]]
+	[[#7.6 Help System]]
 [[#8. Artificial Intelligence]] 
-	[[#8.1 Opponent AI]] 
-	[[#8.2 Enemy AI]] 
-	[[#8.3 Non-combat Characters]] 
-	[[#8.4 Friendly Characters]] 
-	[[#8.5 Support AI]] 
-		[[#8.5.1 Collision]] 
-		[[#8.5.2 Pathfinding]] 
+	[[#8.1 Non-combat Characters]] 
+	[[#8.2 Support AI]] 
+		[[#8.2.1 Collision]] 
+		[[#8.2.2 Pathfinding]] 
 [[#9. Technical]] 
 	[[#9.1 Target Hardware]] 
 	[[#9.2 Development hardware/software]] 
@@ -97,22 +101,22 @@ _Survive as many days as you can running a brand-new charity shop._
 
 ## 3.1 Game Concept
 
-You are the manager of a new location in a chain of charity shops. By day, customers donate items and buy stock. You accept donations, clean them for a higher value, stock them on shelves, mop the floor, and haggle with buyers at the till by scanning barcodes in a timing minigame. Each day has a time limit. Buying shop expansions grows the business, but also your rent. Once a week you draw a challenge card, and each night you spend your earnings on shop upgrades. Fail a card at the end of the week or miss the weekly rent and the run ends. There is no win state: the goal is to survive more days than other players.
+You are the manager of a new charity shop. By day, you accept donations, clean them for a higher value, stock them on shelves, mop the floor, and haggle with buyers at the till by scanning barcodes in a timing minigame. Each day has a time limit. Buying shop expansions grows the business, but also your rent. Once a week you draw a challenge card, and each night you spend your earnings on shop upgrades. Fail a card at the end of the week, or miss the weekly rent and the run ends. There is no win state, the goal is to survive as long as possible.
 
 ## 3.2 Feature Set
 
-- 3D first-person shop management: walk around the shop to work the till, stock shelves, sort and clean donations, and mop the floor
-- Day/night cycle with a time limit per day and rising difficulty
-- Donation processing: sort the donation box (keep or bin), clean (scored 1.0–2.0), stock shelves
-- Barcode-scanning sales minigame that changes the sale price
-- One challenge card drawn on night 1 of each week (selling or rent increase), judged at the end of the week
-- Nightly shop (decorations, shelves, cleaning supplies, shop expansions)
-- Shop expansion tiers, bought with money and gated by week; bigger shop means more customers, more slots and higher rent
-- Floor mopping chore
-- Weekly rent (7-day week)
-- Fixed shop layout: shelves and decorations appear in pre-built slots in the scene when bought (no runtime editor)
-- Haggling minigame and cleaning multiplier, with a customer patience multiplier
-- Online leaderboard of days survived via Unity Gaming Services
+- **3D first-person shop management:** walk around the shop to work the till, stock shelves, sort and clean donations, and mop the floor
+- **Day/night cycle** with a time limit per day and rising difficulty
+- **Donation processing:** sort the donation box (keep or bin), clean (scored 1.0–2.0), stock shelves
+- **Barcode-scanning** sales minigame that changes the sale price
+- **One challenge card drawn** on night 1 of each week (selling or rent increase), judged at the end of the week
+- **Night shop** (decorations, shelves, cleaning supplies, shop expansions)
+- **Shop expansion** tiers, bought with money and gated by week; bigger shop means more customers, more slots and higher rent
+- **Floor mopping** chore
+- **Weekly rent** (7-day week)
+- **Fixed shop layout:** shelves and decorations appear in pre-built slots in the scene when bought (no runtime editor)
+- **Haggling minigame** and **cleaning multiplier**, with a customer patience multiplier
+- **Online leaderboard** of days survived via Unity Gaming Services
 
 ## 3.3 Genre
 
@@ -147,7 +151,7 @@ Warm, cosy, stylised low-poly 3D. A cluttered, charming shop with mismatched fur
 |Chores|1 (mopping)|
 |Weapons|0|
 
-**Deliverables:** January 2027: this GDD, the Semester 1 report and a playable greybox demo (primitive shapes, no final art or audio). End of March 2027: the finished game, improved using examiner feedback. See 11.2.
+**Deliverables:** January 2027: this GDD and a playable greybox demo with placeholder assets (no final art or audio). End of March 2027: the finished game, improved using examiner feedback. See 11.2.
 
 ---
 
@@ -161,9 +165,9 @@ Progression is visible through **shop expansion**. The shop starts as a small si
 
 Difficulty rises through:
 
-- More customers per day: customers = tier base + (week − 1) (Tier 1: 5, Tier 2: 8, Tier 3: 11), capped at 14 per day **[tune in playtest]**
+- More customers per day: customers = tier base + (week − 1) (Tier 1: 5, Tier 2: 8, Tier 3: 11), capped at 14 per day
 - Rent growing every week, plus rent cards and expansion rent increases
-- A fixed time limit per day (3 minutes **[tune in playtest]**), so more customers and more chores means more pressure
+- A fixed time limit per day (3 minutes), so more customers and more chores means more pressure
 
 Upgrades bought at night help the player keep pace.
 
@@ -171,7 +175,7 @@ Upgrades bought at night help the player keep pace.
 
 One card is drawn per week, on the night of day 1 of each week (days 1, 8, 15, …). It is picked at random from the two card types below, so it is either a selling challenge or a rent increase. The card is judged at the end of the week (day 7, 14, …), which gives 6 days (days 2 to 7) to complete a selling card. Failing a selling card ends the run.
 
-- **Selling card:** _Sell [number] [clean/dirty/either] [donation type]_. Number: random 2–5. Condition: clean, dirty or either, each with a 1/3 chance. Donation type: random from the 4 types. Example: "Sell 3 clean plates". Sales count from when the card is drawn.
+- **Selling card:** Sell N condition donation type. N: random amount 2–5. Condition: clean, dirty or either, each with a 1/3 chance. Donation type: random from the 4 types. Example: "Sell 3 clean plates". Sales count from when the card is drawn.
 - **Rent card:** That week's rent is increased by a random €10–€45. This is a one-off; the next week's rent returns to the scheduled amount.
 
 ### 4.1.3 Puzzle Structure
@@ -184,13 +188,15 @@ Survive as many days as possible by completing challenge cards and paying weekly
 
 ### 4.1.5 Play Flow
 
-Day (3-minute limit): the player walks around the shop in first person. Customers arrive and may drop donations in the bin. The player sorts the donation box, cleans items at the cleaning station, stocks shelves, mops mess, and serves customers at the till with the haggling minigame. Customers still waiting when the timer ends leave without buying. Night: on night 1 of each week, draw a card; always visit the night shop to buy upgrades and (when available) expansions. End of week: card judged and rent paid.
+**Day (3-minute limit):** the player walks around the shop in first person. Customers arrive and may drop donations in the bin. The player sorts the donation box, cleans items at the cleaning station, stocks shelves, mops mess, and serves customers at the till with the haggling minigame. Customers still waiting when the timer ends leave without buying. 
+**Night:** on night 1 of each week, draw a card; always visit the night shop to buy upgrades and (when available) expansions. 
+**End of week:** card judged and rent paid.
 
 ## 4.2 Mechanics
 
 ### 4.2.1 Physics
 
-Simple rigid-body physics for carried items; items snap to shelves and the counter **[ASSUMED]**. The player character uses Unity Physics (entity physics) and interactable objects use standard Unity physics (see 9.4).
+Simple rigid-body physics for carried items; items snap to shelves and the counter. The player character and interactable objects use standard Unity physics (see 9.4).
 
 ### 4.2.2 Movement
 
@@ -200,13 +206,13 @@ Simple rigid-body physics for carried items; items snap to shelves and the count
 ### 4.2.3 Objects
 
 - **Picking up / carrying:** The player carries one item at a time (donation box item → cleaning station → shelf).
-- **Storage:** Limited by shelf capacity (12 items per shelf).
-- **Fixed furniture slots (no runtime editor):** The shop scene is hand-built in Unity with a fixed number of **shelf slots** and **decoration slots**, each at a set position and each belonging to a shop tier. Slots in unbought tiers are locked. Buying a shelf or decoration at night fills the next free slot of that type, so the player never chooses where it goes. The shop starts with 1 shelf in place **[TO DECIDE: number of slots per tier]**.
+- **Storage:** Limited by shelf capacity (6 items per shelf).
+- **Fixed furniture slots (no runtime editor):** The shop scene is hand-built in Unity with a fixed number of **shelf slots** and **decoration slots**, each at a set position and each belonging to a shop tier. Slots in unbought tiers are locked. Buying a shelf or decoration at night fills the next free slot of that type, so the player never chooses where it goes. The shop starts with 1 shelf in place with a maximum of 4 in tier 1.**[TO DECIDE: number of slots per tier]**.
 - **Mess:** Customers can leave mess on the floor (muddy footprints, spills, litter) that appears as patches.
 
 ### 4.2.4 Actions
 
-- **Sorting donations:** Customers drop donations into the donation bin. The player goes through the box and decides for each item: donation (keep) or rubbish (discard). [TO DECIDE: what makes an item rubbish, and any penalty for mistakes.]
+- **Sorting donations:** 30% of customers drop donations into the donation bin. The player goes through the box and decides for each item: donation (keep) or rubbish (discard). 20% of all donations are rubbish and 40% are clean
 - **Cleaning:** Take an item to the cleaning station and play the cleaning minigame (uses one cleaning-supply use).
 - **Stocking:** Place cleaned or uncleaned items onto shelf slots.
 - **Till:** Serve the customer waiting at the till, which opens the haggling minigame.
@@ -217,8 +223,8 @@ Simple rigid-body physics for carried items; items snap to shelves and the count
 
 No combat. Two skill minigames and one chore:
 
-- **Cleaning minigame (1.0–2.0):** The item appears in a close-up inspection view covered with 5–8 dirt spots. The player holds the mouse button and scrubs each spot to fade it out within an 8–10 second limit. **Score = 1 + (spots cleaned ÷ total spots)**, so cleaning everything gives 2.0 and doubles the price. The dirt look changes per item type (grime on plates, dust on books, stains on t-shirts, mud on balls). Each clean uses one cleaning-supply use.
-- **Selling (haggling) minigame:** The player holds a barcode scanner at the till. A barcode scrolls across the screen from right to left, with one red price bar among the black bars and a fixed red scan line at the centre. The player presses **Space** when the price bar is on the scan line. The closer the press, the higher the **selling multiplier**, from **0.5× to 2.5×**. Pressing early or late lowers the multiplier, and letting the price bar pass the line without pressing is a failed scan (**0.5×**).
+- **Cleaning minigame (1.0–2.0):** The item appears in a close-up inspection view covered with 5–8 dirt spots. The player holds the mouse button and scrubs each spot to fade it out within a 9  second limit. **Score = 1 + (spots cleaned ÷ total spots)**, so cleaning everything gives 2.0 and doubles the price. The dirt look changes per item type (grime on plates, dust on books, stains on t-shirts, mud on balls). Each clean uses one cleaning-supply use.
+- **Selling (haggling) minigame:** The player holds a barcode scanner at the till. A barcode scrolls across the screen from right to left, with one red price bar among the black bars and a fixed red scan line at the centre. The player presses **E** when the price bar is on the scan line. The closer the press, the higher the **selling multiplier**, from **0.5× to 2.5×**. Pressing early or late lowers the multiplier, and letting the price bar pass the line without pressing is a failed scan (**0.5×**).
 - **Mopping (chore, not scored):** Mess patches have a dirtiness value that drains while the player mops them. Mess lowers customer patience (e.g. each patch lowers the patience lower bound slightly **[TO DECIDE]**), so ignoring the floor costs money but is quick to fix.
 
 **Final sale price = baseline × cleaning × selling × patience.**
@@ -227,9 +233,10 @@ No combat. Two skill minigames and one chore:
 
 - **Baseline prices:** Plates €5 · Books €1 · T-shirts €7 · Balls €3
 - **Sale price = baseline × cleaning (1.0–2.0) × selling (0.5–2.5) × patience (0.5–1.5).** Example: a plate cleaned to 1.7, sold at 2.0× to a customer at 1.2× patience = 5 × 1.7 × 2.0 × 1.2 = €20.40. The theoretical maximum for a plate is 5 × 2 × 2.5 × 1.5 = €37.50.
-- **Starting money:** €0. **Starting stock:** a few items already on the shelf **(6 items [tune in playtest]**).
+- **Starting money:** €0.
 - **Purchases:** Each customer buys exactly one item. If the shelves are empty, the customer leaves without buying, so the supply of donations matters.
 - **Cleaning supplies:** Start with 8 uses; buy 5 more uses for €15 at night. Uncleaned items use a cleaning multiplier of 1.0.
+- **Stock:** Start with 6 dirty items on the shelf; buy 4 dirty, non-rubbish items for €12 at night
 - **Rent:** €130 in week 1, rising by €30 each week, plus the expansion rent increases below and a one-off rent card increase (€10–€45) for that week only. Due at the end of day 7, 14, …; failing to pay ends the run.
 - **Expected income (ballpark, to be tuned):** average sale ≈ €6–7. Tier 1 week 1 has 35 customers, so an average player earns about €190 against €130 rent (see charity_shop_economy.xlsx), leaving a small margin for supplies and savings.
 
@@ -245,12 +252,13 @@ Values come from a spreadsheet balance pass (charity_shop_economy.xlsx) and shou
 
 **Shop items:**
 
-|Item|Effect|
-|---|---|
-|Plant|Raises the patience multiplier's lower bound by 0.05 each (two plants: range 1.5×–0.6×). Caps when the lower bound reaches 1.0× (10 plants). [TO DECIDE: price]|
-|Statue|Patience stays at 1.5× for 4 seconds before it starts to decrease. Statues stack (each adds 4 seconds) [TO DECIDE: price]|
-|Shelf (1 type)|Holds 12 more items [TO DECIDE: price]. The starting layout has 1 shelf filling the first shelf slot.|
-|Cleaning supplies|€15 for 5 uses|
+| Item              | Effect                                                                                                                                                |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Plant             | Raises the patience multiplier's lower bound by 0.05 each (two plants: range 1.5×–0.6×). Caps when the lower bound reaches 1.0× (8 plants). €25 each. |
+| Statue            | Patience stays at 1.5× for 4 seconds before it starts to decrease. Statues stack (each adds 4 seconds) [TO DECIDE: price]                             |
+| Shelf             | Holds 12 more items, €40 each. The starting layout has 1 shelf filling the first shelf slot.                                                          |
+| Cleaning supplies | €15 for 5 uses                                                                                                                                        |
+| Stock             | Buys 4 dirty, non-rubbish stock for €12.                                                                                                              |
 
 **Donation types (4):** Plates (€5), books (€1), t-shirts (€7), balls (€3). Items arrive clean or dirty.
 
@@ -266,10 +274,11 @@ Values come from a spreadsheet balance pass (charity_shop_economy.xlsx) and shou
 
 - **Main Menu:** New Game, Leaderboard, Options, Quit
 - **Options:** Audio, graphics, controls
-- **HUD:** Money, day number, time left, rent due, active card, cleaning uses left
+- **HUD:** Money, time left, active card, cleaning uses left, customers remaining
 - **Donation Box sorting view, Cleaning and Selling minigame overlays**
 - **Night Card screen:** Shown on night 1 of each week: the drawn card and its consequences
 - **Night Shop screen:** Items, prices, balance, free slots remaining, and the shop expansion available (cost, unlock week, extra rent)
+- **Day Summary Screen:** Money, customers lost, rent due in N days. Next Day, Restart, Night Shop.
 - **Week Summary screen:** Cards judged and rent paid (end of every 7th day)
 - **Game Over:** Days survived and reason for failure (card or rent)
 - **Leaderboard:** Top scores and the player's rank
@@ -300,10 +309,6 @@ Light: head-office challenge cards provide the narrative voice.
 
 See 4.1.1. No ending; the run continues until failure.
 
-### 5.1.4 Cut Scenes
-
-None planned **[TO DECIDE: optional intro screen]**.
-
 ## 5.2 Game World
 
 ### 5.2.1 General Look and Feel
@@ -312,11 +317,7 @@ Small high-street charity shop in a cosy town.
 
 ### 5.2.2 Area #1: Shop Floor
 
-Shelves and decorations in pre-built slots, till, customer queue area, donation bin. Connects to the back room and the street. Expansion tiers open extra units with more slots.
-
-### 5.2.3 Area #2: Back Room
-
-Cleaning station, night shop terminal.
+Shelves and decorations in pre-built slots, till, customer queue area, donation bin. Connects to the street. Expansion tiers open extra units with more slots.
 
 ## 5.3 Characters
 
@@ -348,14 +349,14 @@ One endless level (the shop) with escalating days.
 - **Physical description / Map:** [Insert floor plan]
 - **Critical path:** Sort donations → clean → stock shelf → mop → serve till → night shop
 - **Encounters:** Few customers, mostly patient
-- **Walkthrough:** [Write after prototype]
+- **Walkthrough:** The shelves are already filled with dirty plates. The player can pick them up one at a time and clean them at the sink in the corner. The player must hold left click and drag their muse around the dirt spots until they are gone or the time runs out, this uses 1 cleaning supply. The more slots cleared, the more is added to the cleanliness multiplier. There must be an item on the shelf at all times or you will lose customers. A customer will enter, pick up an item, and queue at the till. Then their patience bar will decrease until the player scans their item. To do this the player must press E when the red line touches the red bar in the scrolling barcode. The customer will then leave the shop and the number of customers will go down once they despawn. 30% of customers leave a donation in the box next to the till. The player must choose to either keep or bin the item. There are modifiers to the items that make some of them rubbish (ie cracked plate, torn shirt, etc.) these cannot be placed on a shelf and must be binned at the donation box. At the end of each day the player must buy new stock which will appear around the donation box. They can also choose to buy cleaning supplies, shelves, and plants. Plants add 0.05 to the total patience modifier, meaning that with 10 plants, the modifier never goes below 1. This does not affect how long a customer stays before leaving.
 - **Closing material:** Night card and shop
 
 ## 6.2 Later Days
 
 Customers: tier base (5 / 8 / 11) + (week − 1). Rent: €130 in week 1, +€30 each week, plus expansion rent and rent cards. Time limit: 3 minutes per day.
 
-## 6.4 Training Level
+## 6.3 Training Level
 
 Day 1 acts as the tutorial.
 
@@ -370,18 +371,19 @@ Day 1 acts as the tutorial.
 - **Rendering System:** Unity URP
 - **Camera:** First-person free movement; close-up views for the cleaning minigame and till
 - **Lighting:** Baked, warm interior; day vs. night variation
+- **Patience Bar:** Bar appears above customer's head when they start queuing. It slowly goes down (also going from green to red) to signify the customer's patience (see 4.2.6).
 
 ## 7.2 Control System
 
-|Action|Input|
-|---|---|
-|Move|WASD|
-|Look|Mouse|
-|Interact / pick up / drop|E|
-|Mop / scrub (hold)|Left Mouse|
-|Sprint (optional)|Left Shift|
-|Minigame action|Space|
-|Pause|Esc|
+| Action                    | Input      |
+| ------------------------- | ---------- |
+| Move                      | WASD       |
+| Look                      | Mouse      |
+| Interact / pick up / drop | E          |
+| Mop / scrub (hold)        | Left Mouse |
+| Sprint (optional)         | Left Shift |
+| Minigame action           | E          |
+| Pause                     | Esc        |
 
 ## 7.3 Audio
 
@@ -403,31 +405,29 @@ Day 1 prompts and a pause-menu controls and rules page.
 
 # 8. Artificial Intelligence
 
-## 8.1 Opponent AI:
+## 8.1 Non-combat Characters:
 
-None.
+Customers use a state machine: enter → (optionally) drop donation in bin → browse shelves → take an item from a shelf (or leave if none) → join the till queue → wait for the player (patience multiplier decays by temperament, mess and decoration effects. If fully decayed they leave angry and count as lost.) → haggle → leave. They may leave mess behind. All customers still in the shop when the timer ends leave.
 
-## 8.2 Enemy AI:
+| **State**   | **What customer does**                                         | **Moves to**                             |
+| ----------- | -------------------------------------------------------------- | ---------------------------------------- |
+| WalkToBin   | Walks to the donation bin and drops an item (30% of customers) | WalkToShelf                              |
+| WalkToShelf | Walks to a shelf that has stock and reserves an item           | Browsing                                 |
+| Browsing    | Takes the item from the shelf (or leaves if none is left)      | WalkToQueue                              |
+| WalkToQueue | Walks to their place in the till queue                         | Waiting                                  |
+| Waiting     | Waits in line while patience drains                            | BeingServed / Leaving (no more patience) |
+| BeingServed | The player serves them at the till and haggles                 | Leaving                                  |
+| Leaving     | Walks to the exit and despawns                                 | N/A                                      |
+A customer who runs out of patience leaves angry without paying and is counted as lost. When the day timer ends, all customers still in the shop are dismissed and counted as lost. Customers join a first-in, first-out `TillQueue`. Patience is a multiplier that falls from 1.5 toward 0.5 at a fixed rate while they wait, and a patience bar above their head shows what is left.
+## 8.2 Support AI:
 
-None.
+### 8.2.1 Collision:
 
-## 8.3 Non-combat Characters:
+Standard Unity colliders on the player and interactable objects. Customers avoid each other and obstacles through `NavMeshAgent` avoidance.
 
-Customers use a state machine: enter → (optionally) drop donation in bin → browse shelves → take an item from a shelf (or leave if none) → join the till queue → wait for the player (patience multiplier decays by temperament, mess and decoration effects) → haggle → leave. They may leave mess behind. All customers still in the shop when the timer ends leave.
+### 8.2.2 Pathfinding:
 
-## 8.4 Friendly Characters:
-
-None beyond customers.
-
-## 8.5 Support AI:
-
-### 8.5.1 Collision:
-
-Standard Unity colliders for interactables and NavMesh agents. The player character, floor and walls use Unity Physics colliders baked from a subscene (see 9.4).
-
-### 8.5.2 Pathfinding:
-
-Unity NavMesh
+Unity's AI Navigation package. The shop floor is baked into a NavMesh, and each customer's `NavMeshAgent` finds its way between the bin, shelves, queue and exit. Customer destinations are set from scripts, and arrival is detected from the agent's remaining distance.
 
 ---
 
@@ -457,11 +457,9 @@ C# naming conventions, folder structure, regular commits
 
 Unity, chosen because it was learned in college.
 
-**Player controller and scene setup.** The first-person player uses Unity's Character Controller package (Standard Characters, First Person sample), which runs on Unity's entity (DOTS) systems with Unity Physics and Entities Graphics. Objects in a **subscene** are baked into entities. In this project the subscene holds the player and character prefabs, the floor, walls and any other solid object the player must not walk through (standard Box Colliders, baked by Unity Physics). Everything else lives in the normal scene as ordinary GameObjects: the Main Camera (which copies the character's View entity every frame), the GameManager, UI, customers (NavMesh agents) and interactable objects.
+**Player controller and scene setup.** Uses Unity's standard character controller.
 
 **Interaction.** An `Interactor` script on the Main Camera fires a `Physics.Raycast` from the camera against colliders on an Interactable layer. Objects implement an `IInteractable` interface (`Prompt` and `Interact()`), and a "Press E" prompt shows while the player looks at one. Because entity physics and standard physics are separate worlds, an interactable that must also block the player needs a collider in each world.
-
-**[TO DECIDE:** if this integration costs too much time, switch to Unity's standard `CharacterController` component so everything lives in one normal scene.**]**
 
 ## 9.5 Network
 
@@ -553,24 +551,24 @@ Proposed sessions in a normal term week:
 |**Fixed total**||**11**|
 |Flex / catch-up (optional)|One weekday evening, 18:30 to 21:00, or Saturday daytime|2 to 3|
 
-In heavy assessment weeks I use only some of these sessions. To catch up on this, I spend extra time on weeks with no classes/assignments due. For Semester 2, the sessions will be re-planned when the new timetable is known **[TO DECIDE]**.
+In heavy assessment weeks I use only some of these sessions. To catch up on this, I spend extra time on weeks with no classes/assignments due. For Semester 2, the sessions will be re-planned when the new timetable is known.
 
 ### 11.2.3 Other deadlines by term week
 
 Semester 1, from my assessment schedule.
 
-|Term week|Dates|Deadlines|
-|---|---|---|
-|7|19 to 25 Oct|AI Engineering Assignment 1 due (25%); Assignment 2 given|
-|Reading week|26 to 30 Oct|None|
-|8|2 to 8 Nov|Game Dev in C++ CA2 due (20%)|
-|9|9 to 15 Nov|**Cloud App Development assignment (45%)**; C++ CA3 given|
-|10|16 to 22 Nov|Quizzes only (lightest week)|
-|11|23 to 29 Nov|**Mobile Game Dev CA2 (40%); Mobile App Assignment 2 due Sun 29 Nov (60%)**; AI quiz (10%)|
-|12|30 Nov to 6 Dec|**AI Assignment 2 (35%)**|
-|13|7 to 13 Dec|**Cloud practical exam (45%); Mobile Game Dev CA3 (30%); AI labs (20%) and presentations**|
-|14|14 to 18 Dec|**C++ CA3 (60%)**; AI presentations continued (10%)|
-|Christmas break|19 Dec to 3 Jan|No classes; report due 2 Jan|
+| Term week       | Dates           | Deadlines                                                                                  |
+| --------------- | --------------- | ------------------------------------------------------------------------------------------ |
+| 7               | 19 to 25 Oct    | AI Engineering Assignment 1 due (25%); Assignment 2 given                                  |
+| Reading week    | 26 to 30 Oct    | None                                                                                       |
+| 8               | 2 to 8 Nov      | Game Dev in C++ CA2 due (20%)                                                              |
+| 9               | 9 to 15 Nov     | **Cloud App Development assignment (45%)**; C++ CA3 given                                  |
+| 10              | 16 to 22 Nov    | Quizzes only (lightest week)                                                               |
+| 11              | 23 to 29 Nov    | **Mobile Game Dev CA2 (40%); Mobile App Assignment 2 due Sun 29 Nov (60%)**; AI quiz (10%) |
+| 12              | 30 Nov to 6 Dec | **AI Assignment 2 (35%)**                                                                  |
+| 13              | 7 to 13 Dec     | **Cloud practical exam (45%); Mobile Game Dev CA3 (30%); AI labs (20%) and presentations** |
+| 14              | 14 to 18 Dec    | **C++ CA3 (60%)**; AI presentations continued (10%)                                        |
+| Christmas break | 19 Dec to 3 Jan | No classes; report due 1 Jan                                                               |
 
 Weeks 11 to 14 are the crunch, so the plan keeps those sprints light (2 to 4 hours).
 
@@ -619,17 +617,7 @@ Buffer: Fri 26 Mar to Wed 31 Mar, 0 to 6 hours, for anything that slipped. Good 
 - **For the finished game (must have):** one weekly card (selling or rent), Tier 2 expansion, leaderboard, main menu and options, examiner must-fix list, art pass, sound effects, two playtest rounds.
 - **Should / could have:** statue, per-temperament patience, rubbish sorting, mess and mopping, Tier 3 with a per-tier customer cap, music, camera polish.
 
-### 11.2.6 Risks and how I handle them
-
-- **Sprint 1 had no progress by Wed 28 Oct.** It was cut to 12 hours (the first-person controller, carrying, day timer, spawner and greybox scene) and the customer behaviour, selling minigame and money moved into Sprint 2 (15 hours, using the free Fri 30 Oct and Sat 31 Oct). Donation sorting, cleaning and patience moved to Sprint 3. If Sprint 2 slips, the Fri 13 Nov demo shows what exists.
-- **The entity (DOTS) character controller is harder to integrate** than a normal GameObject controller (separate physics, subscene baking). If it keeps costing time, switch to the standard `CharacterController` component (see 9.4).
-- **Weeks 11 to 14 are heavy.** Sprints 5 to 8 are 2 to 4 hours each, so only bug fixes and GDD work happen then. The January demo only needs sprints 0 to 4.
-- **Semester 2 dates are unknown.** The plan is re-checked when the new timetable and the examiner feedback date arrive.
-- **Examiner feedback may be larger than planned.** Sprints 14, 15 and 20 are reserved for it; art and polish are cut before feedback fixes.
-- If a sprint ends with fewer than 70% of its planned hours, I drop the lowest-priority task from the next sprint (section 11.7). Cut items go on the Stage 2 backlog.
-- Never cut: the must-have lists above, testing, and the GDD.
-
-### 11.2.7 Hours log
+### 11.2.6 Hours log
 
 | Sprint | Date     | Hours | What I did                                                                                                 |
 | ------ | -------- | ----- | ---------------------------------------------------------------------------------------------------------- |
@@ -643,6 +631,11 @@ Buffer: Fri 26 Mar to Wed 31 Mar, 0 to 6 hours, for anything that slipped. Good 
 | 9      | 22/12/26 | 1.5   | Night shop implementation                                                                                  |
 | 9      | 23/12/26 | 0.5   | Night shop implementation                                                                                  |
 | 9      | 27/12/26 | 2     | Donations and bug fixes                                                                                    |
+| 10     | 28/12/26 | 2     | Added assets                                                                                               |
+| 10     | 29/12/26 | 2     | plants appear when bought, fixed issues with new customer asset, added option to buy stock in night shop   |
+| 10     | 30/12/26 | 2     | edit GDD to fit current plan and implementation                                                            |
+| 10     | 31/12/26 | 3     | edit GDD, fix problem with patience bar                                                                    |
+| 10     | 01/01/27 | 4     | write semester 1 report                                                                                    |
 
 ## 11.3 Schedule management
 
@@ -656,9 +649,25 @@ GitHub
 
 Balancing difficulty with economy and timing. Scope creep. Minigame bugs. UGS setup problems as I am unfamiliar with the system.
 
+- **Sprint 1 had no progress by Wed 28 Oct.** It was cut to 12 hours (the first-person controller, carrying, day timer, spawner and greybox scene) and the customer behaviour, selling minigame and money moved into Sprint 2 (15 hours, using the free Fri 30 Oct and Sat 31 Oct). Donation sorting, cleaning and patience moved to Sprint 3. If Sprint 2 slips, the Fri 13 Nov demo shows what exists.
+- **The entity (DOTS) character controller is harder to integrate** than a normal GameObject controller (separate physics, subscene baking). Resolved: switched to the standard `CharacterController` component in Sprint 5 (see 9.4).
+- **Weeks 11 to 14 are heavy.** Sprints 5 to 8 are 2 to 4 hours each, so only bug fixes and GDD work happen then. The January demo only needs sprints 0 to 4.
+- **Semester 2 dates are unknown.** The plan is re-checked when the new timetable and the examiner feedback date arrive.
+- **Examiner feedback may be larger than planned.** Sprints 14, 15 and 20 are reserved for it; art and polish are cut before feedback fixes.
+- If a sprint ends with fewer than 70% of its planned hours, I drop the lowest-priority task from the next sprint (section 11.7). Cut items go on the Stage 2 backlog.
+- Never cut: the must-have lists above, testing, and the GDD.
+
 ## 11.6 Test Plan
 
-Functional tests for economy, cards and rent; playtest with testers; feedback form; balance iterations.
+| Test                  | Steps                                | Expected result                                          | Pass/fail |
+| --------------------- | ------------------------------------ | -------------------------------------------------------- | --------- |
+| Full week playthrough | Play days 1 to 7 and pay rent        | Rent is taken on day 7 and the game continues            | pass      |
+| Missed rent           | Reach day 7 with less than €130      | Game Over screen with the reason shown                   | pass      |
+| Restart               | Press Restart after a game over      | Money, supplies, plants, shelves and customers all reset | pass      |
+| Patience              | Leave a customer waiting at the till | Bar drains, they leave angry and are counted as lost     | pass      |
+| Cleaning              | Clean a dirty item at the station    | A supply is used and the sale price rises                | pass      |
+| Plant purchase        | Buy a plant at night                 | One appears in the shop and the patience floor rises     | pass      |
+
 
 ## 11.7 Scope Reduction Plan
 
@@ -672,16 +681,15 @@ If time runs short, features are dropped in the order below, starting at number 
 
 **Drop order**
 
-|Order|Feature|What replaces it|Hours saved|
-|---|---|---|---|
-|1|Tier 3 expansion|The shop has two tiers only|about 3|
-|2|Sprint|Walk speed is fixed|about 1|
-|3|Statue decoration|Plants are the only decoration; patience bonus still works|about 2|
-|4|Mess and mopping|No floor chore; customers do not leave mess|about 5|
-|5|Separate patience rates per temperament|All customers use one patience rate; the three types stay as names only|about 1|
-|6|Rubbish option in donation sorting|All donated items are accepted|about 2|
-|7|Online leaderboard (Unity Gaming Services)|A local high score for most days survived|about 3|
-|8|Tier 2 expansion|Shop starts with more slots, no expansion purchase|about 5|
+| Order | Feature                                    | What replaces it                                                        | Hours saved |
+| ----- | ------------------------------------------ | ----------------------------------------------------------------------- | ----------- |
+| 1     | Tier 3 expansion                           | The shop has two tiers only                                             | about 3     |
+| 2     | Sprint                                     | Walk speed is fixed                                                     | about 1     |
+| 3     | Statue decoration                          | Plants are the only decoration; patience bonus still works              | about 2     |
+| 4     | Mess and mopping                           | No floor chore; customers do not leave mess                             | about 5     |
+| 5     | Separate patience rates per temperament    | All customers use one patience rate; the three types stay as names only | about 1     |
+| 7     | Online leaderboard (Unity Gaming Services) | A local high score for most days survived                               | about 3     |
+| 8     | Tier 2 expansion                           | Shop starts with more slots, no expansion purchase                      | about 5     |
 
 **Art and audio fallbacks (Semester 2):** customer walk animations fall back to sliding models; music falls back to sound effects only.
 
@@ -704,7 +712,7 @@ If time runs short, features are dropped in the order below, starting at number 
 
 Images · Models · Animations · Audio · Cameras · Player controllers · Other
 
-- **Player controllers:** Unity Character Controller package, Standard Characters sample (First Person), Unity Technologies.
+- **Player controllers:** Standard Characters sample (First Person), Unity Technologies.
 
 ### Use of Generative AI
 This project used Claude as a support tool during development. All design decisions, the game concept, the mechanics, the economy values and the final choice of what to include were made by me. The AI was used as follows:
@@ -720,8 +728,6 @@ I take responsibility for the submitted work. AI output was checked by proofread
 
 Tool: Claude, by Anthropic. Dates: October 2026 to present.
 ## 12.2 References
-
-[First Person Character Controller Setup](https://docs.unity3d.com/Packages/com.unity.charactercontroller@1.0/manual/get-started-first-person.html)
 [Unity Physics 6.5: collider components](https://docs.unity3d.com/Packages/com.unity.physics@6.5/manual/physics-collider-components.html)
 [Unity Physics changelog](https://docs.unity3d.com/Packages/com.unity.physics@6.6/changelog/CHANGELOG.html)
 

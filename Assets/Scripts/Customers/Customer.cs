@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UI;
 
 public enum CustomerState { WalkToBin, WalkToShelf, Browsing, WalkToQueue, Waiting, BeingServed, Leaving }
 
@@ -15,6 +16,9 @@ public class Customer : MonoBehaviour
     [SerializeField] float patienceDecayRate = 0.025f;
     [SerializeField] float browseTime = 1.5f;
     [SerializeField] float donateChance = 0.3f;
+    [SerializeField] Transform holdPoint;
+    [SerializeField] Image patienceFill;
+    [SerializeField] GameObject patienceCanvas;
 
     public PatienceSystem Patience {  get; private set; } = new PatienceSystem();
 
@@ -24,6 +28,7 @@ public class Customer : MonoBehaviour
 
     public void Init(CustomerSpawner s, TillQueue q)
     {
+        patienceCanvas.SetActive(false);
         spawner = s;
         queue = q;
         agent = GetComponent<NavMeshAgent>();
@@ -79,12 +84,14 @@ public class Customer : MonoBehaviour
 
         if (Carrying != null)
         {
-            Carrying.transform.SetParent(transform);
-            Carrying.transform.localPosition = new Vector3(0f, 1.3f, 0f);   // floats above their head
+            Carrying.transform.SetParent(holdPoint != null ? holdPoint : transform);
+            Carrying.transform.localPosition = holdPoint != null ? Vector3.zero : new Vector3(0f, 1.3f, 0f);
+            Carrying.transform.localRotation = Quaternion.identity;
         }
 
         State = CustomerState.WalkToQueue;
         queue.Enqueue(this);                          // TillQueue sends them to their spot
+        patienceCanvas.SetActive(true);
     }
 
     void LeaveEmptyHanded()
@@ -99,12 +106,13 @@ public class Customer : MonoBehaviour
     {
         if (agent == null) return;
 
-        if (State == CustomerState.WalkToQueue || State == CustomerState.Waiting)
+        if (State == CustomerState.Waiting)
         {
             Patience.Tick(Time.deltaTime);
 
-            if (rend != null)
-                rend.material.color = Color.Lerp(Color.red, Color.green, Patience.GetMultiplier() - 0.5f);
+            float t = Mathf.InverseLerp(PatienceSystem.LeaveThreshold, PatienceSystem.Max, Patience.Value);
+            patienceFill.fillAmount = t;
+            patienceFill.color = Color.Lerp(Color.red, Color.green, t);
 
             if (Patience.IsOutOfPatience)
             {
@@ -144,7 +152,11 @@ public class Customer : MonoBehaviour
     }
 
     // Till calls these two
-    public void Serve() => State = CustomerState.BeingServed;
+    public void Serve()
+    {
+        patienceCanvas.SetActive(false);
+        State = CustomerState.BeingServed;
+    }
     public void FinishServed()
     {
         queue.Remove(this);
@@ -155,6 +167,7 @@ public class Customer : MonoBehaviour
 
     public void Leave()
     {
+        patienceCanvas.SetActive(false);
         spawner.OnCustomerLeft();
         Destroy(gameObject);
     }
